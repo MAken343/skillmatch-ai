@@ -193,3 +193,52 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+@media (max-width: 600px) {
+  .navbar {
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .navbar h2 {
+    font-size: 20px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .hero {
+    padding: 70px 20px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  #analyzer {
+    padding: 40px 15px;
+  }
+
+  .analyzer-form {
+    padding: 20px;
+  }
+
+  .analysis-result {
+    padding: 20px;
+  }
+
+  .score-circle {
+    width: 120px;
+    height: 120px;
+  }
+
+  .upload-area {
+    padding: 25px 10px;
+  }
+}

@@ -242,3 +242,94 @@
     padding: 25px 10px;
   }
 }
+.hero {
+  background: radial-gradient(
+    ellipse at top,
+    #eef2ff 0%,
+    #ffffff 75%
+  );
+  padding: 100px 20px;
+}
+
+.hero h1 {
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #4f46e5
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.primary-button {
+  background: linear-gradient(
+    135deg,
+    #4f46e5,
+    #7c3aed
+  );
+  box-shadow: 0 8px 24px #4f46e530;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.primary-button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px #4f46e550;
+}
+
+.analyzer-form,
+.analysis-result {
+  box-shadow: 0 10px 40px #0f172a08;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 60px 20px;
+  }
+}
+.upload-area {
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.upload-area.dragging {
+  background: #e0e7ff;
+  border-color: #4f46e5;
+}
+
+.upload-icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.upload-area h3 {
+  color: #0f172a;
+  margin: 10px 0;
+}
+
+.analyzer-form .browse-button {
+  display: inline-block;
+  background: #eef2ff;
+  color: #4f46e5;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 10px 0;
+}
+
+.browse-button:hover {
+  background: #e0e7ff;
+}
+
+.upload-area .selected-file {
+  color: #166534;
+  background: #dcfce7;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.error-message {
+  color: #b91c1c;
+  background: #fee2e2;
+  padding: 12px;
+  border-radius: 8px;
+}

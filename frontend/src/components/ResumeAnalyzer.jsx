@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import AnalysisResult from './AnalysisResult'
 
@@ -6,54 +7,90 @@ function ResumeAnalyzer() {
   const [jobDescription, setJobDescription] = useState('')
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
+  const [dragging, setDragging] = useState(false)
+  const [error, setError] = useState('')
+
+  function validateFile(selectedFile) {
+    setError('')
+    setResult(null)
+
+    if (!selectedFile) {
+      setFile(null)
+      return
+    }
+
+    if (selectedFile.type !== 'application/pdf') {
+      setError('Please upload a PDF file.')
+      setFile(null)
+      return
+    }
+
+    if (selectedFile.size > 5 * 1024 * 1024) {
+      setError('File size must not exceed 5 MB.')
+      setFile(null)
+      return
+    }
+
+    setFile(selectedFile)
+  }
+
   function handleFileChange(event) {
-  const selectedFile = event.target.files[0]
-
-  if (!selectedFile) {
-    setFile(null)
-    return
-  }
-
-  if (selectedFile.type !== 'application/pdf') {
-    alert('Please upload a PDF file.')
+    validateFile(event.target.files[0])
     event.target.value = ''
-    setFile(null)
-    return
   }
 
-  if (selectedFile.size > 5 * 1024 * 1024) {
-    alert('File size must not exceed 5 MB.')
-    event.target.value = ''
-    setFile(null)
-    return
+  function handleDragOver(event) {
+    event.preventDefault()
+    if (!loading) setDragging(true)
   }
 
-  setFile(selectedFile)
-}
+  function handleDragLeave(event) {
+    event.preventDefault()
+    setDragging(false)
+  }
+
+  function handleDrop(event) {
+    event.preventDefault()
+    setDragging(false)
+
+    if (loading) return
+
+    validateFile(event.dataTransfer.files[0])
+  }
 
   function handleSubmit(event) {
-  event.preventDefault()
+    event.preventDefault()
 
-  if (!file || !jobDescription.trim()) {
-    alert('Please upload a resume and enter a job description.')
-    return
+    if (loading) return
+
+    setError('')
+
+    if (!file) {
+      setError('Please upload your resume.')
+      return
+    }
+
+    if (!jobDescription.trim()) {
+      setError('Please enter a job description.')
+      return
+    }
+
+    setLoading(true)
+    setResult(null)
+
+    setTimeout(() => {
+      setResult({
+        score: 60,
+        matchedSkills: ['Python', 'SQL', 'Git'],
+        missingSkills: ['FastAPI', 'Docker'],
+        recommendations:
+          'Improve your FastAPI and Docker skills.'
+      })
+
+      setLoading(false)
+    }, 2000)
   }
 
-  setLoading(true)
-  setResult(null)
-
-  setTimeout(() => {
-    setResult({
-      score: 60,
-      matchedSkills: ['Python', 'SQL', 'Git'],
-      missingSkills: ['FastAPI', 'Docker'],
-      recommendations:
-        'Improve your FastAPI and Docker skills.'
-    })
-
-    setLoading(false)
-  }, 2000)
-}
   return (
     <section id="analyzer">
       <h2>Resume Analyzer</h2>
@@ -61,20 +98,44 @@ function ResumeAnalyzer() {
 
       <form className="analyzer-form" onSubmit={handleSubmit}>
 
-        <label>Upload your resume</label>
+        <label htmlFor="resume-file">
+          Upload your resume
+        </label>
 
-        <div className="upload-area">
+        <div
+          className={`upload-area ${dragging ? 'dragging' : ''}`}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+        >
+          <div className="upload-icon">📄</div>
+
+          <h3>Drag and drop your resume</h3>
+          <p>or browse files from your device</p>
+
           <input
             type="file"
+            id="resume-file"
             accept=".pdf"
-            onChange={(event) =>
-              setFile(event.target.files[0] || null)
-            }
+            onChange={handleFileChange}
+            disabled={loading}
+            hidden
           />
 
-          <p>
-            {file ? file.name : 'Upload a PDF file'}
-          </p>
+          <label
+            htmlFor="resume-file"
+            className="browse-button"
+          >
+            Browse files
+          </label>
+
+          <p>PDF only · Maximum 5 MB</p>
+
+          {file && (
+            <p className="selected-file">
+              {file.name}
+            </p>
+          )}
         </div>
 
         <label htmlFor="job-description">
@@ -85,18 +146,27 @@ function ResumeAnalyzer() {
           id="job-description"
           placeholder="Paste the job description here..."
           value={jobDescription}
-          onChange={(event) =>
+          disabled={loading}
+          onChange={(event) => {
             setJobDescription(event.target.value)
-          }
+            setResult(null)
+            setError('')
+          }}
         />
 
+        {error && (
+          <p className="error-message" role="alert">
+            {error}
+          </p>
+        )}
+
         <button
-  type="submit"
-  className="primary-button"
-  disabled={loading}
->
-  {loading ? 'Analyzing...' : 'Analyze Resume'}
-</button>
+          type="submit"
+          className="primary-button"
+          disabled={loading}
+        >
+          {loading ? 'Analyzing...' : 'Analyze Resume'}
+        </button>
 
       </form>
 
